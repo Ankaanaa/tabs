@@ -14,7 +14,16 @@ const Tabs = () => {
   }
   return (
     <nav className='tabs'>
-      <div>dasd</div>
+      <div className='tabs__pins__container'>
+        <div className='tabs__pins'>pin</div>
+        <div className='tabs__pinned'>
+          {tabs
+            .filter((el: ITab) => el.pinned === true)
+            .map((el: ITab) => {
+              return <div key={el.id}>{el.title}</div>
+            })}
+        </div>
+      </div>
       {tabs.map((el: ITab) => {
         return (
           <Tab
