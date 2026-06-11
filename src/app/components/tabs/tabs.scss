@@ -23,4 +23,12 @@
     top: 40px;
     left: 0px;
   }
+
+  .tabs__array {
+    padding: 10px;
+    cursor: pointer;
+    &:hover {
+      background-color: rgba(114, 114, 229, 0.692);
+    }
+  }
 }
