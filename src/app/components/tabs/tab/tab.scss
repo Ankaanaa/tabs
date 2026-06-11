@@ -1,5 +1,5 @@
 .tab {
-  width: 100%;
+  width: 145px;
   height: 100%;
 
   .tab__container {
@@ -36,4 +36,14 @@
 .tab__btn.tab-active {
   background-color: gray;
   color: white;
+}
+.tab__drag-handle {
+  cursor: grab;
+  padding: 4px 6px;
+  opacity: 0.6;
+  user-select: none;
+
+  &:active {
+    cursor: grabbing;
+  }
 }

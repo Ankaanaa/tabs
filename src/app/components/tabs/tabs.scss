@@ -31,4 +31,14 @@
       background-color: rgba(114, 114, 229, 0.692);
     }
   }
+
+  .tabs__list {
+    position: relative;
+  }
+
+  .tabs__list__element {
+    position: absolute;
+    top: 40px;
+    left: 0px;
+  }
 }

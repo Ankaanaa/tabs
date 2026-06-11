@@ -6,6 +6,8 @@ import { usePathname, useRouter } from 'next/navigation'
 import './tab.scss'
 interface IProps extends ITab {
   onPin: (id: number) => void
+  registerTab: (id: number, node: HTMLDivElement | null) => void
+  hidden?: boolean
 }
 const Tab = (props: IProps) => {
   const router = useRouter()
@@ -21,13 +23,27 @@ const Tab = (props: IProps) => {
   }
 
   return (
-    <div className='tab' style={style} ref={setNodeRef}>
-      <div className='tab__container'>
+    <div
+      className='tab'
+      style={{
+        ...style,
+        visibility: props.hidden ? 'hidden' : 'visible',
+        position: props.hidden ? 'absolute' : 'relative',
+      }}
+      ref={(node) => {
+        setNodeRef(node)
+        props.registerTab(props.id, node)
+      }}
+    >
+      <div>
         <button
-          {...listeners}
           {...attributes}
+          {...listeners}
           className={`tab__btn ${pathname === props.path ? 'tab-active' : ''}`}
-          onClick={() => router.push(props.path)}
+          onClick={(e) => {
+            e.stopPropagation()
+            router.push(props.path)
+          }}
         >
           {props.title}
         </button>
