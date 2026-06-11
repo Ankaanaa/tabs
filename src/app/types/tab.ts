@@ -1,4 +1,4 @@
-export interface Tab {
+export interface ITab {
   id: number
   title: string
   path: string

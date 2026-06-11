@@ -1,5 +1,5 @@
-import { Tab } from '../types/tab'
-export const tabs: Tab[] = [
+import { ITab } from '../types/tab'
+export const tabsStore: ITab[] = [
   { id: 1, title: 'Dashboard', path: '/dashboard', pinned: false },
   { id: 2, title: 'Banking', path: '/banking', pinned: false },
   { id: 3, title: 'Telefonie', path: '/telefonie', pinned: false },
